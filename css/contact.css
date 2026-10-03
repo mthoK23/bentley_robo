@@ -1,0 +1,45 @@
+.contact-link {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 19px;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+label {
+  font-size: 13px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff9;
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+  max-height: 170px;
+  touch-action: pan-y;
+}
+
+.primary-button {
+  margin-top: 10px;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: white;
+}
+
+.form-note {
+  color: var(--muted);
+  font-size: 12px;
+}

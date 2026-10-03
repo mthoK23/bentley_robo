@@ -1,0 +1,44 @@
+@media (max-width: 700px) {
+  .project-window {
+    height: 370px;
+  }
+
+  .project-track {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .project-item {
+    flex: 0 0 320px;
+  }
+
+  .projects-section {
+    width: 760px;
+    height: 720px;
+  }
+
+  .home-section {
+    width: 760px;
+  }
+
+  h1 {
+    font-size: 72px;
+  }
+
+  .screen-footer {
+    padding: 0 12px;
+  }
+
+  .screen-footer p,
+  .screen-footer button span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,131 @@
+.section-top,
+.project-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#project-count {
+  color: var(--muted);
+}
+
+.project-window {
+  height: 340px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.project-track {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+.project-item {
+  flex: 0 0 660px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 320px;
+  padding: 32px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #e7e8de;
+  text-align: left;
+  color: var(--ink);
+  transition: background 200ms, border-color 200ms;
+}
+
+.project-item:nth-child(2) .project-card {
+  background: #e9dfd3;
+}
+
+.project-item:nth-child(3) .project-card {
+  background: #dce4e5;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+}
+
+.card-art {
+  display: block;
+  color: rgb(37 38 34 / 18%);
+  font-size: 76px;
+  font-weight: bold;
+  letter-spacing: -0.08em;
+  transform: translateX(var(--parallax, 0px));
+}
+
+.card-title {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 29px;
+  font-weight: bold;
+}
+
+.card-description {
+  display: block;
+  max-width: 480px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.project-controls {
+  margin-top: 20px;
+}
+
+.project-controls p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+}
+.text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+}
+
+.detail-scroll {
+  height: calc(100% - 45px);
+  margin-top: 28px;
+  padding-right: 18px;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+}
+
+.detail-links {
+  display: flex;
+  gap: 24px;
+}

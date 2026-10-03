@@ -1,0 +1,68 @@
+.viewport{
+
+  position: fixed;
+  inset: 0 0 82px;
+  overflow: hidden;
+  touch-action: none;
+  background-image: radial-gradient(#cccec3 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.canvas{
+  position: absolute;
+  width: 3200px;
+  height: 2200px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.panel{
+  position: absolute;
+  padding: 48px;
+  background: var(--background)
+}
+
+.home-section {
+  left: 180px;
+  top: 160px;
+  width: 1000px;
+  height: 520px;
+}
+
+.about-section {
+  left: 180px;
+  top: 1100px;
+  width: 780px;
+  height: 580px;
+}
+
+.projects-section {
+  left: 1450px;
+  top: 250px;
+  width: 1120px;
+  height: 650px;
+}
+
+.detail-section {
+  left: 1450px;
+  top: 1200px;
+  width: 1000px;
+  height: 780px;
+}
+
+.contact-section {
+  left: 2660px;
+  top: 1100px;
+  width: 540px;
+  height: 850px;
+}
+body.is-overview .panel {
+  cursor: zoom-in;
+  outline: 2px dashed var(--line);
+  outline-offset: 12px;
+}
+
+/* Overview clicks select the section rather than its nested controls. */
+body.is-overview .panel > * {
+  pointer-events: none;
+}
