@@ -15,68 +15,84 @@ export function sliderMetrics() {
   return { vertical, step: size + gap, center: (windowSize - size) / 2 };
 }
 
+// Position is continuous; the index is derived from progress, never a snap target.
+export function stopSlider() {
+  cancelAnimationFrame(state.sliderAnimation);
+  state.sliderAnimation = undefined;
+  state.sliderVelocity = 0;
+  state.sliderTarget = null;
+}
+
 export function paintSlider() {
-  const { vertical, step } = sliderMetrics();
-
+  const { vertical, step, center } = sliderMetrics();
+  state.sliderPosition = Math.max(center - (projects.length - 1) * step,
+    Math.min(center, state.sliderPosition));
+  state.sliderProgress = (center - state.sliderPosition) / step;
+  const index = Math.round(state.sliderProgress);
+  state.selectedProject = index;
   track.style.transform = vertical
-    ? `translateY(${state.sliderPosition}px)`
-    : `translateX(${state.sliderPosition}px)`;
-
-  [...track.children].forEach((item, index) => {
-    const distance = (index - state.selectedProject) * step +
-                     state.sliderPosition - state.sliderTarget;
-
-    item.style.setProperty(
-      "--parallax",
-      `${reducedMotion.matches ? 0 : Math.max(-24, Math.min(24, distance * 0.04))}px`
-    );
+    ? `translateY(${state.sliderPosition}px)` : `translateX(${state.sliderPosition}px)`;
+  const count = document.querySelector("#project-count");
+  const label = `${index + 1} / ${projects.length}`;
+  if (count.textContent !== label) count.textContent = label;
+  previousButton.disabled = state.sliderProgress < 0.001;
+  nextButton.disabled = state.sliderProgress > projects.length - 1.001;
+  [...track.children].forEach((item, i) => {
+    const emphasis = Math.max(0, 1 - Math.abs(i - state.sliderProgress));
+    item.style.setProperty("--emphasis", emphasis);
+    const button = item.querySelector("button");
+    button.tabIndex = i === index ? 0 : -1;
+    button.setAttribute("aria-current", String(i === index));
   });
 }
 
-export function settleSlider(immediate = false) {
+export function glideSlider(velocity = state.sliderVelocity) {
   cancelAnimationFrame(state.sliderAnimation);
-
-  if (immediate || reducedMotion.matches) {
-    state.sliderPosition = state.sliderTarget;
-    paintSlider();
-    return;
-  }
-
-  const start = state.sliderPosition;
-  const started = performance.now();
-
+  state.sliderVelocity = reducedMotion.matches ? 0 : velocity;
+  let last = performance.now();
   function frame(now) {
-    const progress = Math.min((now - started) / 550, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-
-    state.sliderPosition = start + (state.sliderTarget - start) * eased;
+    const dt = Math.min(32, now - last) / 1000;
+    last = now;
+    if (state.sliderTarget !== null) {
+      // A damped spring is only used for explicit arrow/card navigation.
+      state.sliderVelocity += (state.sliderTarget - state.sliderPosition) * 90 * dt;
+      state.sliderVelocity *= Math.exp(-18 * dt);
+    } else {
+      state.sliderVelocity *= Math.exp(-5 * dt);
+    }
+    const next = state.sliderPosition + state.sliderVelocity * dt;
+    state.sliderPosition = next;
     paintSlider();
-
-    if (progress < 1) {
+    if (Math.abs(next - state.sliderPosition) > 0.01) state.sliderVelocity = 0;
+    const pending = state.sliderTarget !== null &&
+      Math.abs(state.sliderTarget - state.sliderPosition) > 0.2;
+    if (Math.abs(state.sliderVelocity) > 1 || pending) {
       state.sliderAnimation = requestAnimationFrame(frame);
+    } else {
+      state.sliderTarget = null;
+      state.sliderVelocity = 0;
+      state.sliderAnimation = undefined;
     }
   }
-
   state.sliderAnimation = requestAnimationFrame(frame);
 }
 
 export function selectProject(index, immediate = false) {
-  state.selectedProject = Math.max(0, Math.min(projects.length - 1, index));
   const { center, step } = sliderMetrics();
-  state.sliderTarget = center - state.selectedProject * step;
+  state.sliderTarget = center - Math.max(0, Math.min(projects.length - 1, index)) * step;
+  if (immediate || reducedMotion.matches) {
+    state.sliderPosition = state.sliderTarget;
+    stopSlider();
+    paintSlider();
+  } else glideSlider();
+}
 
-  document.querySelector("#project-count").textContent =
-    `${state.selectedProject + 1} / ${projects.length}`;
-
-  previousButton.disabled = state.selectedProject === 0;
-  nextButton.disabled = state.selectedProject === projects.length - 1;
-
-  [...track.children].forEach((item, index) => {
-    item.querySelector("button").tabIndex =
-      index === state.selectedProject ? 0 : -1;
-  });
-
-  settleSlider(immediate);
+export function resizeSlider() {
+  const progress = state.sliderProgress || 0;
+  stopSlider();
+  const { center, step } = sliderMetrics();
+  state.sliderPosition = center - progress * step;
+  paintSlider();
 }
 
 export function populateDetail(index) {
@@ -130,9 +146,16 @@ projects.forEach((project, index) => {
   const art = document.createElement("span");
   art.className = "card-art";
   art.setAttribute("aria-hidden", "true");
-  art.textContent = String(index + 1).padStart(2, "0");
+  // Set image in projects-data.js to use a real project screenshot.
+  const fallback = ["linear-gradient(135deg, #143d38, #b97b40)",
+    "linear-gradient(135deg, #252d54, #af626d)",
+    "linear-gradient(135deg, #183d57, #619d9b)"][index % 3];
+  const artwork = project.image ? `url(${JSON.stringify(project.image)}), ${fallback}` : fallback;
+  art.style.backgroundImage = artwork;
+  item.dataset.artwork = artwork;
 
   const content = document.createElement("span");
+  content.className = "card-content";
   const title = document.createElement("span");
   title.className = "card-title";
   title.textContent = project.title;
@@ -154,6 +177,7 @@ projects.forEach((project, index) => {
       return;
     }
 
+    stopSlider();
     populateDetail(index);
     goToView("project-detail");
   });
@@ -167,22 +191,20 @@ nextButton.addEventListener("click", () => {
   selectProject(state.selectedProject + 1);
 });
 
-// A wheel burst, including its momentum tail, advances only one index.
+// Trackpad momentum is supplied by the browser; do not quantize wheel events.
 projectWindow.addEventListener("wheel", event => {
   if (event.ctrlKey || state.currentView !== "projects") return;
   event.preventDefault();
-
-  clearTimeout(state.wheelTimer);
-  state.wheelTimer = setTimeout(() => { state.wheelLocked = false; }, 220);
-
-  const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
-    ? event.deltaX
-    : event.deltaY;
-
-  if (state.wheelLocked || Math.abs(delta) < 2) return;
-
-  state.wheelLocked = true;
-  selectProject(state.selectedProject + Math.sign(delta));
+  const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? projectWindow.clientHeight : 1;
+  state.sliderTarget = null;
+  if (reducedMotion.matches) {
+    stopSlider();
+    state.sliderPosition -= delta * unit / state.camera.scale;
+    paintSlider();
+  } else {
+    const impulse = -delta * unit / state.camera.scale * 14;
+    glideSlider(Math.max(-4500, Math.min(4500, state.sliderVelocity + impulse)));
+  }
 }, { passive: false });
-
 }

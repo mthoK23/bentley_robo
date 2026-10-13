@@ -19,7 +19,7 @@
 .panel{
   position: absolute;
   padding: 48px;
-  background: var(--background)
+  background: transparent
 }
 
 .home-section {

@@ -15,8 +15,8 @@ export const state = {
   cameraAnimation: undefined,
   sliderAnimation: undefined,
   sliderPosition: 0,
-  sliderTarget: 0,
-  wheelLocked: false,
-  wheelTimer: undefined,
+  sliderTarget: null,
+  sliderVelocity: 0,
+  sliderProgress: 0,
   suppressClickUntil: 0,
 };

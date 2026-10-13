@@ -1,7 +1,7 @@
 import { projects } from "./projects-data.js";
 import { state, viewport, canvas, track, projectWindow, previousButton, nextButton, overviewButton, reducedMotion, verticalLayout } from "./context.js";
 import { overviewCamera, paintCamera, setViewState } from "./camera.js";
-import { sliderMetrics, paintSlider, selectProject } from "./projects.js";
+import { paintSlider, stopSlider, glideSlider } from "./projects.js";
 
 export function initGestures() {
 // Touch pinch and one-pointer project dragging.
@@ -20,11 +20,12 @@ function pointerMidpoint() {
 }
 
 viewport.addEventListener("pointerdown", event => {
+  if (state.currentView === "project-detail") return;
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
   if (pointers.size === 2) {
     cancelAnimationFrame(state.cameraAnimation);
-    cancelAnimationFrame(state.sliderAnimation);
+    stopSlider();
     drag = null;
 
     const middle = pointerMidpoint();
@@ -42,12 +43,13 @@ viewport.addEventListener("pointerdown", event => {
     event.target.closest("#project-window") &&
     event.button === 0
   ) {
-    cancelAnimationFrame(state.sliderAnimation);
+    stopSlider();
     drag = {
       id: event.pointerId,
       start: verticalLayout.matches ? event.clientY : event.clientX,
       position: state.sliderPosition,
-      index: state.selectedProject,
+      last: performance.now(),
+      velocity: 0,
       delta: 0
     };
   }
@@ -73,11 +75,15 @@ viewport.addEventListener("pointermove", event => {
 
   if (drag && drag.id === event.pointerId) {
     const position = verticalLayout.matches ? event.clientY : event.clientX;
-    const { step } = sliderMetrics();
+    const now = performance.now();
+    const before = state.sliderPosition;
 
     drag.delta = (position - drag.start) / state.camera.scale;
-    const limited = Math.max(-step, Math.min(step, drag.delta));
-    state.sliderPosition = drag.position + limited;
+    state.sliderPosition = drag.position + drag.delta;
+    paintSlider();
+    const dt = Math.max(8, now - drag.last);
+    drag.velocity = 0.65 * drag.velocity + 0.35 * (state.sliderPosition - before) / dt * 1000;
+    drag.last = now;
 
     if (Math.abs(drag.delta) > 8) {
       viewport.setPointerCapture(event.pointerId);
@@ -97,21 +103,21 @@ function endPointer(event) {
   }
 
   if (drag && drag.id === event.pointerId) {
-    const direction = Math.abs(drag.delta) > 55
-      ? -Math.sign(drag.delta)
-      : 0;
-
-    selectProject(drag.index + direction);
+    const velocity = event.type === "pointercancel" || performance.now() - drag.last > 100
+      ? 0 : Math.max(-4500, Math.min(4500, drag.velocity));
+    state.sliderTarget = null;
+    glideSlider(velocity);
+    if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
     drag = null;
   }
 }
 
-viewport.addEventListener("pointerup", endPointer);
+window.addEventListener("pointerup", endPointer);
 viewport.addEventListener("pointercancel", endPointer);
 
 // Trackpad pinch commonly arrives as Ctrl + wheel.
 viewport.addEventListener("wheel", event => {
-  if (!event.ctrlKey) return;
+  if (!event.ctrlKey || state.currentView === "project-detail") return;
   event.preventDefault();
   cancelAnimationFrame(state.cameraAnimation);
 

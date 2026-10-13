@@ -1,6 +1,6 @@
 import { viewport, state } from "./js/context.js";
 import { goToView } from "./js/camera.js";
-import { initProjects, populateDetail, selectProject } from "./js/projects.js";
+import { initProjects, populateDetail, selectProject, resizeSlider } from "./js/projects.js";
 import { initNavigation } from "./js/navigation.js";
 import { initGestures } from "./js/gestures.js";
 import { initContact } from "./js/contact.js";
@@ -13,7 +13,7 @@ if (viewport) {
   initContact();
 
   window.addEventListener("resize", () => {
-    selectProject(state.selectedProject, true);
+    resizeSlider();
     goToView(state.currentView, true);
   });
 
