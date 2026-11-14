@@ -1,148 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore frontend development, games, and personal projects by Robert Mtho Kubheka, also known as Bentley Robo.">
-  <meta name="theme-color" content="#f5f3ef">
-  <title>Bentley Robo | Robert Mtho Kubheka's Portfolio</title>
+  <meta name="description" content="The portfolio of Robert Mtho Kubheka, also known as Bentley Robo.">
+  <meta name="theme-color" content="#fffefa">
+  <title>Bentley Robo — Robert Mtho Kubheka</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="scripts.js"></script>
 </head>
 <body>
-  <noscript>
-    <style>
-      body { overflow: auto; }
-      .viewport { position: static; overflow: visible; }
-      .canvas { position: static; width: auto; height: auto; }
-      .panel { position: static; width: auto; height: auto; padding: 24px; }
-      h1 { font-size: clamp(40px, 10vw, 94px); }
-      h2 { font-size: clamp(32px, 8vw, 58px); }
-      .site-navigation { flex-wrap: wrap; gap: 24px; }
-      .project-window, .project-controls, .detail-section,
-      #contact-form, .screen-footer { display: none; }
-    </style>
-    <p class="body-copy">Enable JavaScript to explore the interactive project gallery and open an email draft.</p>
-  </noscript>
-  <div class="viewport" id="viewport">
-    <main class="canvas" id="canvas">
-      <section class="panel home-section" id="home"
-               aria-labelledby="home-heading">
-        <p class="eyebrow">Robert Mtho Kubheka</p>
-        <h1 id="home-heading">Bentley Robo<span>.</span></h1>
-        <p class="intro">Ideas, experiments, and things I've built.</p>
+  <header class="hero" id="top">
+    <section class="hero-inner">
+      <div class="portrait" aria-label="Profile image placeholder"><span>BR</span></div>
+      <p class="eyebrow">Robert Mtho Kubheka · Developer</p>
+      <h1>Bentley Robo<span class="period">.</span></h1>
+      <p class="hero-copy">I make useful, thoughtful things for the web and beyond.</p>
+      <div class="hero-links" aria-label="Social links">
+        <a href="mailto:bentleyrob2304@gmail.com">Email</a>
+        <a href="https://github.com/mthoK23" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="#content" class="skip-link">Portfolio</a>
+      </div>
+      <a class="down-link" href="#content" aria-label="Scroll to portfolio content"><span>↓</span></a>
+    </section>
+  </header>
 
-        <nav class="site-navigation" aria-label="Main navigation">
-          <a href="#about" data-view="about">About <span>01</span></a>
-          <a href="#projects" data-view="projects">Projects <span>02</span></a>
-          <a href="#contact" data-view="contact">Contact <span>03</span></a>
-        </nav>
-      </section>
-
-      <section class="panel about-section" id="about"
-               aria-labelledby="about-heading">
-        <p class="eyebrow">01 / About</p>
-        <h2 id="about-heading">Hello, I'm Robert.</h2>
-        <p class="body-copy">
-          I am Mtho, though I go by Robert. A frontend web app developer
-          passionate about creating impactful and engaging products.
-          I have experience with building enteprise software and personal projects in game design and development. 
-        </p>
-        <p class="body-copy">
-          Here are a few selected personal and work projects.
-        </p>
-        <a class="text-button" href="#projects" data-view="projects">Explore my projects →</a>
-      </section>
-
-      <section class="panel projects-section" id="projects"
-               aria-labelledby="projects-heading">
-        <div class="section-top">
-          <div>
-            <p class="eyebrow">02 / Selected work</p>
-            <h2 id="projects-heading">Projects</h2>
-          </div>
-          <span id="project-count" aria-live="polite" aria-atomic="true"></span>
-        </div>
-
-        <div class="project-window" id="project-window"
-             role="region" aria-label="Project carousel"
-             aria-roledescription="carousel" aria-describedby="project-instructions" tabindex="0">
-          <ul class="project-track" id="project-track"></ul>
-        </div>
-
-        <div class="project-controls">
-          <button type="button" id="previous-project"
-                  aria-label="Previous project" aria-controls="project-track">←</button>
-          <p id="project-instructions">Scroll, swipe, or use the arrow keys</p>
-          <button type="button" id="next-project"
-                  aria-label="Next project" aria-controls="project-track">→</button>
-        </div>
-        <noscript><p class="body-copy">Selected projects: Attack on guava, FitTrack, and Email Toolkit.</p></noscript>
-      </section>
-
-      <section class="panel detail-section" id="project-detail"
-               aria-labelledby="detail-heading">
-        <button type="button" class="text-button" data-view="projects">
-          ← All projects
-        </button>
-
-        <div class="detail-scroll">
-          <p class="eyebrow" id="detail-category"></p>
-          <h2 id="detail-heading"></h2>
-          <p class="body-copy" id="detail-description"></p>
-
-          <h3>Built with</h3>
-          <ul class="tags" id="detail-technologies"></ul>
-
-          <h3>About the project</h3>
-          <p class="body-copy" id="detail-body"></p>
-
-          <div class="detail-links" id="detail-links"></div>
-        </div>
-      </section>
-
-      <section class="panel contact-section" id="contact"
-               aria-labelledby="contact-heading">
-        <p class="eyebrow">03 / Contact</p>
-        <h2 id="contact-heading">Let's talk.</h2>
-
-        <!-- Replace these with your real contact details. -->
-        <a class="contact-link" id="contact-email"
-           href="mailto:you@example.com">bentleyrob2304@gmail.com</a>
-        <a class="contact-link" href="tel:+2700000000">
-          +27 79 289 0657
-        </a>
-
-        <form id="contact-form" aria-describedby="contact-form-note">
-          <label for="sender-name">Your name</label>
-          <input id="sender-name" name="name" autocomplete="name" required>
-
-          <label for="sender-email">Your email</label>
-          <input id="sender-email" name="email" type="email"
-                 autocomplete="email" required>
-
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" required></textarea>
-
-          <button type="submit" class="primary-button">
-            Open email draft ↗
-          </button>
-          <p class="form-note" id="contact-form-note">Opens your email app with the message filled in.</p>
-        </form>
-      </section>
-    </main>
-  </div>
-
-  <footer class="screen-footer">
-    <a href="#home" data-view="home" class="brand" aria-label="Bentley Robo — home">BR.</a>
-    <p id="view-status" role="status">Home</p>
-    <div>
-      <button type="button" data-view="home">Home</button>
-      <button type="button" id="overview-button"
-              aria-pressed="false" aria-keyshortcuts="O" aria-controls="canvas">
-        Overview <span>O</span>
-      </button>
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <a class="nav-brand" href="#top" aria-label="Back to top">BR<span>.</span></a>
+    <div class="nav-links">
+      <button type="button" class="nav-link is-active" data-view="about" aria-pressed="true">About</button>
+      <button type="button" class="nav-link" data-view="projects" aria-pressed="false">Projects</button>
+      <button type="button" class="nav-link" data-view="contact" aria-pressed="false">Contact</button>
     </div>
-  </footer>
+    <span class="nav-hint">Use ← → to browse</span>
+  </nav>
+
+  <main id="content" class="content-shell" tabindex="-1">
+    <div class="content-heading">
+      <p class="eyebrow" id="section-kicker">A little about me</p>
+      <h2 id="section-title">About</h2>
+    </div>
+    <section class="content-panel" id="view-content" aria-live="polite"></section>
+    <footer class="page-footer"><span>© <span id="copyright-year">2026</span> Robert Mtho Kubheka</span><a href="#top">Back to top ↑</a></footer>
+  </main>
 </body>
 </html>

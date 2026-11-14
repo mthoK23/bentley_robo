@@ -1,47 +1,40 @@
 export const projects = [
   {
-    id: "attack-on-guava",
-    title: "Attack on guava",
-    // Add a local screenshot path, e.g. "./assets/project.webp".
-    image: "",
-    category: "Game development",
-    description: "An arena shooter made in Unity using C#.",
-    technologies: ["Unity", "C#"],
-    body: "Add gameplay details, your role, and the engineering decisions behind the game here.",
-    links: []
-    // Example: { label: "Source code", url: "https://github.com/..." }
-  },
-  {
     id: "fittrack",
     title: "FitTrack",
-    // Add a local screenshot path, e.g. "./assets/project.webp".
-    image: "",
+    images: ["./Assets/fittrack.png", "./Assets/fittrack-dashboard.png", "./Assets/fittrack-workout.png"],
     category: "Personal project",
-    description: "Add a short description of FitTrack here.",
-    technologies: ["Add your technologies"],
-    body: "Add the problem, features, your contribution, and what you learned here.",
-    links: []
+    description: "A fitness and wellbeing tracker for building steady, healthy habits.",
+    technologies: ["In progress"],
+    url: "https://github.com/mthoK23/bentley_robo",
+    status: "In progress"
   },
   {
     id: "email-toolkit",
     title: "Email Toolkit",
-    // Add a local screenshot path, e.g. "./assets/project.webp".
-    image: "",
-    category: "Personal project",
-    description: "Add a short description of Email Toolkit here.",
-    technologies: ["Add your technologies"],
-    body: "Add the problem, features, your contribution, and what you learned here.",
-    links: []
+    image: "./Assets/email-toolkit.png",
+    category: "Browser extension",
+    description: "A Gmail companion for managing monitored senders and email rules.",
+    technologies: ["In progress"],
+    url: "https://github.com/mthoK23/email_toolkit_0.01",
+    status: "In progress"
   },
   {
-    id: "snakes_ladders",
-    title: "Snakes and Ladders",
-    // Add a local screenshot path, e.g. "./assets/project.webp".
+    id: "attack-on-guava",
+    title: "Attack on Guava",
     image: "",
-    category: "Game Development",
-    description: "Snakes and ladders reaction for 3rd year project in Unity",
-    technologies: ["C# and Unity"],
-    body: "",
-    links: []
+    category: "Game development",
+    description: "An arena shooter made in Unity using C#.",
+    technologies: ["Unity", "C#"],
+    status: "Coming soon"
   },
+  {
+    id: "snakes-ladders",
+    title: "Snakes and Ladders",
+    image: "",
+    category: "Game development",
+    description: "A reaction-based Snakes and Ladders game built for a third-year project.",
+    technologies: ["Unity", "C#"],
+    status: "Coming soon"
+  }
 ];
