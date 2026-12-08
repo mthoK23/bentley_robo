@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The portfolio of Robert Mtho Kubheka, also known as Bentley Robo.">
-  <meta name="theme-color" content="#fffefa">
+  <meta name="theme-color" content="#f7f4eb">
   <title>Bentley Robo — Robert Mtho Kubheka</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="scripts.js"></script>
@@ -12,16 +12,22 @@
 <body>
   <header class="hero" id="top">
     <section class="hero-inner">
-      <div class="portrait" aria-label="Profile image placeholder"><span>BR</span></div>
-      <p class="eyebrow">Robert Mtho Kubheka · Developer</p>
-      <h1>Bentley Robo<span class="period">.</span></h1>
-      <p class="hero-copy">I make useful, thoughtful things for the web and beyond.</p>
-      <div class="hero-links" aria-label="Social links">
-        <a href="mailto:bentleyrob2304@gmail.com">Email</a>
-        <a href="https://github.com/mthoK23" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="#content" class="skip-link">Portfolio</a>
+      <div class="hero-topline"><span>Independent developer</span><span>South Africa · 01—03</span></div>
+      <div class="hero-main">
+        <div class="hero-copy-block">
+          <p class="eyebrow">Robert Mtho Kubheka</p>
+          <h1>Bentley<br>Robo<span class="period">.</span></h1>
+          <p class="hero-copy">I build useful, thoughtful things for the web and beyond.</p>
+          <button type="button" class="text-link" data-view="about">A little about me <span>↓</span></button>
+        </div>
+        <button class="hero-art" type="button" data-view="projects" aria-label="Explore selected projects">
+          <span class="hero-art-label">Selected work <b>01</b></span>
+          <img src="./Assets/fittrack-dashboard.png" alt="FitTrack dashboard project preview">
+          <span class="hero-art-caption">Small steps.<br>Steady progress.</span>
+        </button>
+        <div class="hero-monogram" aria-hidden="true">BR<span>.</span></div>
       </div>
-      <a class="down-link" href="#content" aria-label="Scroll to portfolio content"><span>↓</span></a>
+      <div class="hero-bottomline"><span>Digital products · Frontend · Games</span><a href="#content" class="down-link" aria-label="Scroll to portfolio content">Scroll to explore <span>↓</span></a></div>
     </section>
   </header>
 
@@ -32,13 +38,13 @@
       <button type="button" class="nav-link" data-view="projects" aria-pressed="false">Projects</button>
       <button type="button" class="nav-link" data-view="contact" aria-pressed="false">Contact</button>
     </div>
-    <span class="nav-hint">Use ← → to browse</span>
+    <span class="nav-hint">Robert Mtho Kubheka</span>
   </nav>
 
   <main id="content" class="content-shell" tabindex="-1">
     <div class="content-heading">
-      <p class="eyebrow" id="section-kicker">A little about me</p>
-      <h2 id="section-title">About</h2>
+      <div><p class="eyebrow" id="section-kicker">A little about me</p><h2 id="section-title">About</h2></div>
+      <span class="section-index" id="section-index">01</span>
     </div>
     <section class="content-panel" id="view-content" aria-live="polite"></section>
     <footer class="page-footer"><span>© <span id="copyright-year">2026</span> Robert Mtho Kubheka</span><a href="#top">Back to top ↑</a></footer>
