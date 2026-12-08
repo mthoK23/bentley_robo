@@ -20,6 +20,16 @@ export const projects = [
     status: "In progress"
   },
   {
+    id: "voidrun",
+    title: "Voidrun",
+    image: "",
+    category: "Game development",
+    description: "A quick, simple arena shooter built in JavaScript. Still in an early stage, with more gameplay polish and fun testing ahead.",
+    technologies: ["JavaScript"],
+    url: "https://github.com/mthoK23/voidrun",
+    status: "In progress"
+  },
+  {
     id: "attack-on-guava",
     title: "Attack on Guava",
     image: "",
